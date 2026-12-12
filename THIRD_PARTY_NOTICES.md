@@ -4,6 +4,27 @@ This project uses or adapts the following third-party work. These notices do
 not grant rights to Ensoniq firmware, operating-system images, manuals,
 trademarks or other copyrighted material supplied separately by the user.
 
+## Project license and source
+
+The original code and documentation of Ensoniq EPS-16 Plus are licensed under
+the GNU Affero General Public License, version 3 only (AGPL-3.0-only).
+Copyright (C) 2026 Martin Sovinz and contributors.
+The complete license text is in `LICENSE`, included with new binary packages.
+
+Source code and build instructions:
+https://github.com/mardlib/Ensoniq-EPS-16-Plus
+
+Release source versions and binary downloads:
+https://github.com/mardlib/Ensoniq-EPS-16-Plus/releases
+
+Build dependencies and their sources are documented in the repository's build
+instructions and workflow. Distributors must provide the complete corresponding
+source, including the dependency versions used, as required by the license.
+
+Third-party material identified below or in source headers retains its own
+copyright notices and license terms. The project's license does not replace
+those terms.
+
 ## Musashi
 
 Musashi is used as the Motorola 68000 execution core.

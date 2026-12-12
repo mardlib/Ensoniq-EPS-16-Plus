@@ -379,6 +379,29 @@ WD1772 reports the recorded CRC or record-not-found condition only if the EPS
 OS accesses a damaged sector. Strict command-line extraction remains available
 for archival validation and continues to reject incomplete images.
 
+## License
+
+Copyright (C) 2026 Martin Sovinz and contributors.
+
+Except for third-party material identified in source headers or
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), this project's original code
+and documentation are licensed under the **GNU Affero General Public License,
+version 3 only** (`AGPL-3.0-only`). See [LICENSE](LICENSE) for the full text.
+
+You may use, modify and redistribute the emulator, including commercially,
+subject to the license. When distributing the plug-in or modified versions,
+provide the corresponding source code and retain the required notices.
+Modified versions that users interact with remotely over a network must also
+offer those users the corresponding source as required by section 13.
+
+Using the emulator to make music does not, by itself, place your recordings,
+compositions or independently supplied samples under the AGPL.
+
+JUCE 8 is used under its AGPLv3 option. Third-party components retain their
+respective licenses and notices. This license grants no rights to Ensoniq ROMs,
+KPC firmware, operating-system images, trademarks or other separately supplied
+third-party material.
+
 ## Credits and third-party work
 
 - [Musashi](https://github.com/kstenerud/Musashi), by Karl Stenerud, executes
