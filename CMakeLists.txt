@@ -48,6 +48,13 @@ endif()
 file(WRITE "${EPS16_MUSASHI_INPUT}" "${EPS16_MUSASHI_INPUT_SOURCE}")
 
 add_executable(m68kmake "${MUSASHI_DIR}/m68kmake.c")
+# MSVC 19.44 (Visual Studio 17.14) miscompiles
+# the bit-pattern loop in m68kmake.c at /O2. Bit 14 is then missing from every
+# opcode mask and match value in the generated table, and the 68000 core runs
+# wrong handlers (blank display, no boot). Build the generator unoptimized.
+if(MSVC)
+  target_compile_options(m68kmake PRIVATE /Od)
+endif()
 add_custom_command(
   OUTPUT "${GENERATED_DIR}/m68kops.c" "${GENERATED_DIR}/m68kops.h"
   COMMAND m68kmake "${GENERATED_DIR}" "${EPS16_MUSASHI_INPUT}"
