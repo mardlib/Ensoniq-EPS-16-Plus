@@ -29,6 +29,48 @@ typedef off_t Eps16FileOffset;
 #include "live_host.h"
 #include "m68k.h"
 
+#if defined(_WIN32)
+/* The trace switches below are read with
+   getenv() inside the per-instruction hook and other hot paths. On Windows
+   each call locks and scans the environment block, which held the core at
+   about 0.68 times real time on a Xeon W-3225. Cache each lookup by the
+   address of its name literal; switches are therefore read once per process. */
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+typedef struct {
+    const char *name;
+    const char *value;
+} Eps16EnvEntry;
+enum { EPS16_ENV_CACHE_SIZE = 128 };
+static Eps16EnvEntry eps16_env_cache[EPS16_ENV_CACHE_SIZE];
+static volatile LONG eps16_env_count;
+static SRWLOCK eps16_env_lock = SRWLOCK_INIT;
+static const char *eps16_cached_getenv(const char *name) {
+    LONG count = eps16_env_count;
+    for (LONG index = 0; index < count; ++index)
+        if (eps16_env_cache[index].name == name)
+            return eps16_env_cache[index].value;
+    AcquireSRWLockExclusive(&eps16_env_lock);
+    count = eps16_env_count;
+    for (LONG index = 0; index < count; ++index) {
+        if (eps16_env_cache[index].name == name) {
+            const char *cached = eps16_env_cache[index].value;
+            ReleaseSRWLockExclusive(&eps16_env_lock);
+            return cached;
+        }
+    }
+    const char *value = getenv(name);
+    if (count < EPS16_ENV_CACHE_SIZE) {
+        eps16_env_cache[count].name = name;
+        eps16_env_cache[count].value = value;
+        InterlockedExchange(&eps16_env_count, count + 1);
+    }
+    ReleaseSRWLockExclusive(&eps16_env_lock);
+    return value;
+}
+#define getenv(name) eps16_cached_getenv(name)
+#endif
+
 enum {
     LOW_RAM_SIZE = 32 * 1024,
     SAMPLE_RAM_BASE = 0x580000,
